@@ -7,15 +7,22 @@ class Main {
 
   void init(){
    
+   //encryption
    System.out.println("Please enter text:");
    String text = Input.readString();
    String result = encryptionlevel2(text);
    System.out.println("Your Encryption Result:" +result);
+  
+  //decryption
+  System.out.println("Please enter text to decrypt:");
+  String encryptedtext = Input.readString();
+  String decoded = decryptionlevel2(encryptedtext);
+  System.out.println("Your Decryption Result: " + decoded);
     
   }
-
-  String encryptionlevel2(String s){
-   String bld = "";
+  
+   String encryptionlevel2(String s){
+    String bld = "";
 
    for(int x = 0 ; x <= s.length()-1 ; x+=2){
       
@@ -30,11 +37,16 @@ class Main {
   }
 
    return bld;
+}  
+   
+String decryptionlevel2(String s){
+  return encryptionlevel2(s);
 }
-
    
   int randInt(int lower, int upper){
     int range = upper - lower;
     return (int)(Math.random()*range+lower);
   }
 }
+
+//(1)ls //(2)cd "" //(3)javac Main.java //(4)java Main
